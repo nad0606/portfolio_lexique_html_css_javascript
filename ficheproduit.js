@@ -1,4 +1,6 @@
 
+/* Existe en version POO dans mon fichier POO.js */
+
 /*  JS ecriture :{
    
     id: 1,
@@ -13,7 +15,7 @@
 
     variationPrix: "nom variable",
     
-    prixOptions: {"option variable": prix,"": ": ,""": },
+    prixOptions: {"option variable": prix,"": "": ,""": },
 
     description: "",
 
@@ -38,12 +40,12 @@
     bestseller: true si bestseller,
   }, */
 
-  /* ── Récupérer l'id du produit dans l'URL ── */
+  /*  Récupérer l'id du produit dans l'URL  */
 var params = new URLSearchParams(window.location.search);
 var id = parseInt(params.get('id'));
 var produit = produits.find(function(p) { return p.id === id; });
  
-/* ── Toast ── */
+/*  Toast  */
 function toastFiche(msg) {
   var t = document.getElementById('toastFiche');
   t.textContent = msg;
@@ -51,7 +53,7 @@ function toastFiche(msg) {
   setTimeout(function() { t.classList.remove('show'); }, 2800);
 }
  
-/* ── Navigation images ── */
+/*  Navigation images  */
 var indexImg = 0;
  
 function changerImg(src, el) {
@@ -77,7 +79,7 @@ function naviguerImg(direction) {
   if (thumbs[indexImg]) thumbs[indexImg].classList.add('actif');
 }
  
-/* ── Sélecteur couleur visuel ── */
+/*  Sélecteur couleur visuel  */
 function choisirCouleur(el) {
   var grille = el.closest('.couleur-grille');
   grille.querySelectorAll('.couleur-option').forEach(function(o) { o.classList.remove('actif'); });
@@ -90,7 +92,7 @@ function choisirCouleur(el) {
   if (label) label.textContent = valeur;
 }
  
-/* ── Mise à jour prix simple ── */
+/*  Mise à jour prix simple  */
 function majPrix(valeur) {
   if (!produit) return;
   var total;
@@ -103,7 +105,7 @@ function majPrix(valeur) {
   document.getElementById('fichePrixAffiche').textContent = total + ' €';
 }
  
-/* ── Mise à jour prix multi-critères ── */
+/*  Mise à jour prix multi-critères  */
 function majPrixMulti() {
   if (!produit) return;
   var totalPrix = 0;
@@ -129,7 +131,7 @@ function majPrixMulti() {
 }
 
  
-/* ── Ajouter au panier ── */
+/*  Ajouter au panier  */
 function ajouterAuPanier() {
   /* Vérifier champs obligatoires */
   var champsVides = [];
@@ -220,7 +222,7 @@ function ajouterAuPanier() {
   setTimeout(function() { ouvrirMiniPanier(); }, 600);
 }
  
-/* ── Construire la fiche produit ── */
+/* Construire la fiche produit  */
 if (produit) {
   document.title = produit.nom + ' — Les Créations Emma 06';
  
@@ -285,7 +287,7 @@ if (produit) {
       onchange = ' onchange="majPrix(this.value)"';
     }
  
-    /* ── Sélecteur couleur visuel ── */
+    /* Sélecteur couleur visuel */
     var estVariationCouleur = v.options.some(function(o) { return couleursCSS[o] !== undefined; });
     if (estVariationCouleur) {
       var ronds = v.options.map(function(o, i) {
@@ -311,7 +313,7 @@ if (produit) {
         '</select>';
     }
  
-    /* ── Select classique ── */
+    /* Select classique  */
     return '<div class="fiche-section-titre">' + v.nom + '</div>' +
       '<select class="fiche-select" data-nom="' + v.nom + '"' + onchange + '>' +
       v.options.map(function(o) {
